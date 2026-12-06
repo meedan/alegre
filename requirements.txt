@@ -35,7 +35,7 @@ fastapi==0.68.0
 fasttext==0.9.3
 feedfinder2==0.0.4
 feedparser==6.0.8
-filelock==3.0.12
+filelock==4.3.0
 Flask==1.0.2
 Flask-Bcrypt==0.7.1
 Flask-Migrate==2.2.1
