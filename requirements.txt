@@ -90,7 +90,7 @@ protobuf==3.18.3
 protobuf3-to-dict==0.1.5
 psutil==5.8.0
 psycopg2==2.8.4
-pyasn1==0.4.4
+pyasn1==0.6.5
 pyasn1-modules==0.2.2
 pycld3==0.22
 pycparser==2.19
