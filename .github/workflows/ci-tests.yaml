@@ -10,6 +10,10 @@ on:
     branches:
     - develop
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
@@ -22,17 +26,16 @@ jobs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
-    - name: Decrypt env
-      env:
-        DECRYPTION_PASSWORD: ${{ secrets.DECRYPTION_PASSWORD }}
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: arn:aws:iam::848416313321:role/github-actions/oidc-gha-alegre
+        aws-region: eu-west-1
+
+    - name: Get test config from SSM
       run: |
-        openssl enc -aes-256-cbc -d -in .env_file.enc -out .env_file -k $DECRYPTION_PASSWORD
-  
-    - name: Decrypt Alegre google credentials
-      env:
-        DECRYPTION_PASSWORD: ${{ secrets.DECRYPTION_PASSWORD }}
-      run: |
-        openssl aes-256-cbc -d  -in google_credentials.json.enc -out google_credentials.json -k $DECRYPTION_PASSWORD
+        aws ssm get-parameter --name /test/alegre/env_file --with-decryption --query Parameter.Value --output text > .env_file
+        aws ssm get-parameter --name /test/alegre/google_credentials --with-decryption --query Parameter.Value --output text > google_credentials.json
 
     - name: Install redis tools
       run: |
@@ -84,18 +87,17 @@ jobs:
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
-    - name: Decrypt env
-      env:
-        DECRYPTION_PASSWORD: ${{ secrets.DECRYPTION_PASSWORD }}
+    - name: Configure AWS Credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: arn:aws:iam::848416313321:role/github-actions/oidc-gha-alegre
+        aws-region: eu-west-1
+
+    - name: Get test config from SSM
       run: |
-        openssl enc -aes-256-cbc -d -in .env_file.enc -out .env_file -k $DECRYPTION_PASSWORD
-  
-    - name: Decrypt Alegre credentials
-      env:
-        DECRYPTION_PASSWORD: ${{ secrets.DECRYPTION_PASSWORD }}
-      run: |
-        openssl aes-256-cbc -d  -in google_credentials.json.enc -out google_credentials.json -k $DECRYPTION_PASSWORD
-  
+        aws ssm get-parameter --name /test/alegre/env_file --with-decryption --query Parameter.Value --output text > .env_file
+        aws ssm get-parameter --name /test/alegre/google_credentials --with-decryption --query Parameter.Value --output text > google_credentials.json
+
     - name: Install redis tools
       run: |
         sudo apt-get -y install redis-tools
