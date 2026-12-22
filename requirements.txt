@@ -29,7 +29,7 @@ cssselect==1.1.0
 cymem==2.0.2
 cytoolz==0.9.0.1
 dill==0.2.8.2
-docutils==0.14
+docutils==0.23.1
 faker==15.1.0  # testing only
 fastapi==0.68.0
 fasttext==0.9.3
